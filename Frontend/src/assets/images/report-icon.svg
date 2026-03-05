@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <!-- Background Circle -->
+  <circle cx="40" cy="40" r="36" fill="#DAF1DE"/>
+  
+  <!-- Document -->
+  <rect x="20" y="14" width="40" height="52" rx="3" fill="#FFFFFF" stroke="#163832" stroke-width="2"/>
+  
+  <!-- Lines -->
+  <line x1="28" y1="26" x2="52" y2="26" stroke="#163832" stroke-width="2" stroke-linecap="round"/>
+  <line x1="28" y1="34" x2="52" y2="34" stroke="#163832" stroke-width="2" stroke-linecap="round"/>
+  <line x1="28" y1="42" x2="44" y2="42" stroke="#163832" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Fold -->
+  <path d="M52 14l8 8h-8z" fill="#8EB69B"/>
+  
+  <!-- Checkmark -->
+  <path d="M44 50l4 4 8-8" stroke="#163832" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

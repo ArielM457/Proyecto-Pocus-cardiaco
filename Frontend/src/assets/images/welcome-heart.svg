@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="90" fill="#DAF1DE"/>
+  
+  <!-- Heart Shape -->
+  <path d="M100 170c-35-25-60-50-60-75 0-20 15-35 35-35 12 0 22 6 28 15 6-9 16-15 28-15 20 0 35 15 35 35 0 25-25 50-60 75z" 
+        fill="#163832"/>
+  
+  <!-- Inner Heart Detail -->
+  <path d="M100 145c-25-18-40-35-40-55 0-12 9-22 22-22 8 0 15 4 19 10 4-6 11-10 19-10 13 0 22 10 22 22 0 20-15 37-40 55z" 
+        fill="#235347"/>
+  
+  <!-- Text -->
+  <text x="100" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#051F20">POCUS</text>
+</svg>

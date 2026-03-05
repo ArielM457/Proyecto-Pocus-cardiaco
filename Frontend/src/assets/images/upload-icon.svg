@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <!-- Background Circle -->
+  <circle cx="40" cy="40" r="36" fill="#DAF1DE"/>
+  
+  <!-- Upload Arrow -->
+  <path d="M40 20v30M28 32l12-12 12 12" stroke="#163832" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 50v8a4 4 0 004 4h32a4 4 0 004-4v-8" stroke="#163832" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Image Frame -->
+  <rect x="22" y="22" width="36" height="28" rx="2" stroke="#163832" stroke-width="2"/>
+  <circle cx="30" cy="30" r="3" fill="#163832"/>
+  <path d="M22 42l8-8 6 6 10-10 8 8" stroke="#163832" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,327 @@
+{
+  "info": {
+    "name": "POCUS Backend API - Colección de Pruebas",
+    "description": "Sistema de Análisis Ecocardiográfico POCUS - Endpoints para pruebas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "patientId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "measurementId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "item": [
+        {
+          "name": "GET /health - Verificar estado del servidor",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Endpoint de verificación de salud. Retorna el estado del servicio."
+          },
+          "response": []
+        },
+        {
+          "name": "GET / - Información de la API",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            },
+            "description": "Retorna información básica de la API y lista de endpoints disponibles."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Gestión de Pacientes",
+      "item": [
+        {
+          "name": "POST /api/v1/patients - Crear paciente",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "patients"]
+            },
+            "description": "Crea un nuevo paciente en la base de datos.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Juan Pérez García\",\n    \"edad\": 67,\n    \"sexo\": \"Masculino\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/patients/:id - Obtener paciente por ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients/{{patientId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "patients", "{{patientId}}"]
+            },
+            "description": "Obtiene los datos de un paciente específico usando su UUID."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/v1/patients/:id/measurements - Mediciones del paciente",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients/{{patientId}}/measurements",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "patients", "{{patientId}}", "measurements"]
+            },
+            "description": "Obtiene todas las mediciones asociadas a un paciente."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Upload de Imagen",
+      "item": [
+        {
+          "name": "POST /api/v1/upload-image - Subir imagen (con paciente)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/upload-image",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "upload-image"]
+            },
+            "description": "Sube una imagen POCUS a Azure Blob Storage. Requiere archivo JPEG/PNG.",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "description": "Archivo de imagen (JPEG o PNG)",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "patient_id",
+                  "description": "ID opcional del paciente para organizar",
+                  "value": "{{patientId}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/upload-image - Subir imagen (sin paciente)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/upload-image",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "upload-image"]
+            },
+            "description": "Sube una imagen sin asociar a un paciente.",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "description": "Archivo de imagen (JPEG o PNG)",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Procesamiento de Imagen",
+      "item": [
+        {
+          "name": "POST /api/v1/process-image - Procesar imagen POCUS",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/process-image",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "process-image"]
+            },
+            "description": "Procesa la imagen y extrae las métricas cardíacas: EPSS, TAPSE, VD/VI ratio y diámetro VI.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"image_url\": \"https://tu-servicio-blob.com/contenedor/imagen.jpg\",\n    \"scale_mm\": 10.0,\n    \"patient_id\": \"{{patientId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5. Predicción DVI",
+      "item": [
+        {
+          "name": "POST /api/v1/predict - Predicción con datos",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/predict",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "predict"]
+            },
+            "description": "Ejecuta el modelo predictivo para obtener probabilidad de disfunción ventricular izquierda.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patient_id\": \"{{patientId}}\",\n    \"epss_mm\": 12.4,\n    \"tapse_mm\": 15.2,\n    \"vd_vi_ratio\": 0.9,\n    \"vi_diameter_mm\": 52.1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/predict/from-measurement/:id - Predicción desde medición",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/predict/from-measurement/{{measurementId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "predict", "from-measurement", "{{measurementId}}"]
+            },
+            "description": "Ejecuta predicción usando una medición existente en la base de datos.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "6. Generación de Reportes",
+      "item": [
+        {
+          "name": "POST /api/v1/generate-report - Reporte clínico completo",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/generate-report",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "generate-report"]
+            },
+            "description": "Genera un reporte clínico estructurado usando Azure OpenAI GPT-4o.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patient_id\": \"{{patientId}}\",\n    \"template\": \"TEMPLATE_A\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/generate-report/simple - Reporte sin BD",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/generate-report/simple",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "generate-report", "simple"]
+            },
+            "description": "Genera reporte sin usar la base de datos. Útil para testing.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"patient_id\": \"123e4567-e89b-12d3-a456-426614174000\",\n    \"epss_mm\": 12.4,\n    \"tapse_mm\": 15.2,\n    \"vd_vi_ratio\": 0.9,\n    \"vi_diameter_mm\": 52.1,\n    \"edad\": 67,\n    \"sexo\": \"Masculino\",\n    \"template\": \"TEMPLATE_A\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

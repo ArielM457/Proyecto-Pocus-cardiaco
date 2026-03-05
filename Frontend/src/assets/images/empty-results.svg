@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Background -->
+  <circle cx="100" cy="100" r="90" fill="#DAF1DE"/>
+  
+  <!-- Chart/Graph Icon -->
+  <rect x="40" y="60" width="120" height="80" rx="8" fill="#163832"/>
+  
+  <!-- Bars -->
+  <rect x="50" y="80" width="20" height="50" rx="2" fill="#8EB69B"/>
+  <rect x="80" y="70" width="20" height="60" rx="2" fill="#235347"/>
+  <rect x="110" y="90" width="20" height="40" rx="2" fill="#8EB69B"/>
+  <rect x="140" y="85" width="20" height="45" rx="2" fill="#235347"/>
+  
+  <!-- Text -->
+  <text x="100" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#051F20">Resultados</text>
+</svg>

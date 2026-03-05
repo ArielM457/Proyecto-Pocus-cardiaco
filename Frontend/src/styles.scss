@@ -1,0 +1,536 @@
+/* ==========================================================================
+   POCUS Frontend - Design Tokens y Estilos Globales
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PALETA MÉDICA CLARA
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colores principales */
+  --primary-dark: #2F404F;      /* Azul Oscuro / Petróleo - Header */
+  --primary-deep: #1F3039;
+  --primary-medium: #384C5C;    /* Sidebar - más oscuro */
+  --primary-accent: #3894A1;     /* Teal - Color activo */
+
+  /* Colores base */
+  --color-dark-blue: #2F404F;
+  --color-teal: #3894A1;
+  --color-smoke-white: #F0F1EE; /* Fondo principal - CLARO */
+  --color-mint-pale: #C7DAD3;   /* Verde Menta */
+
+  /* Fondos principales (claros) */
+  --bg-primary: #F0F1EE;
+  --bg-secondary: #C7DAD3;
+  --bg-tertiary: #FFFFFF;
+
+  /* Texto */
+  --text-dark: #2F404F;
+  --text-light: #F0F1EE;
+  --text-muted: #5A6B75;
+  --text-primary: #2F404F;
+  --text-secondary: #5A6B75;
+  --text-inverse: #F0F1EE;
+
+  /* Superficies */
+  --surface-light: #FFFFFF;
+  --surface-card: #FAFBFA;
+  --surface-hover: #E8ECE9;
+
+  /* Botones */
+  --button-primary-bg: #3894A1;
+  --button-primary-text: #FFFFFF;
+  --button-primary-hover: #2F404F;
+  --button-secondary-bg: #C7DAD3;
+  --button-secondary-text: #2F404F;
+
+  /* Estados */
+  --success: #3894A1;
+  --warning: #C4A35A;
+  --error: #A1454F;
+  --info: #4A7C8C;
+
+  /* Riesgo clínico */
+  --risk-low-bg: #C7DAD3;
+  --risk-low-text: #2F404F;
+  --risk-high-bg: #2F404F;
+  --risk-high-text: #F0F1EE;
+
+  /* Severidad */
+  --severity-0: #C7DAD3;
+  --severity-1: #3894A1;
+  --severity-2: #2F404F;
+  --severity-0-text: #2F404F;
+  --severity-1-text: #FFFFFF;
+  --severity-2-text: #FFFFFF;
+
+  /* Bordes */
+  --border-light: #E1E6E3;
+  --border-medium: #CCD6D1;
+
+  /* Radios */
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 24px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 4px rgba(47,64,79,0.06);
+  --shadow-md: 0 2px 12px rgba(47,64,79,0.08);
+  --shadow-lg: 0 4px 24px rgba(47,64,79,0.12);
+
+  /* Espaciado */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* Tipografía */
+  --font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+
+  /* Transiciones */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Reset y Base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   Tipografía
+   -------------------------------------------------------------------------- */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+h1 { font-size: var(--font-size-4xl); }
+h2 { font-size: var(--font-size-3xl); }
+h3 { font-size: var(--font-size-2xl); }
+h4 { font-size: var(--font-size-xl); }
+h5 { font-size: var(--font-size-lg); }
+h6 { font-size: var(--font-size-base); }
+
+p {
+  margin-bottom: var(--spacing-md);
+}
+
+a {
+  color: var(--primary-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Layout
+   -------------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+/* --------------------------------------------------------------------------
+   Utilidades
+   -------------------------------------------------------------------------- */
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-muted { color: var(--text-muted); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-error { color: var(--error); }
+
+.bg-light { background-color: var(--surface-light); }
+.bg-secondary { background-color: var(--bg-secondary); }
+.bg-card { background-color: var(--surface-card); }
+
+/* --------------------------------------------------------------------------
+   Cards
+   -------------------------------------------------------------------------- */
+
+.card {
+  background: var(--surface-light);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  padding: var(--spacing-lg);
+}
+
+/* --------------------------------------------------------------------------
+   Botones
+   -------------------------------------------------------------------------- */
+
+button.primary {
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+button.primary:hover {
+  background: var(--button-primary-hover);
+}
+
+button.secondary {
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbar
+   -------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Animaciones
+   -------------------------------------------------------------------------- */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-normal) ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   Selection
+   -------------------------------------------------------------------------- */
+
+::selection {
+  background-color: var(--primary-accent);
+  color: var(--text-inverse);
+}
+
+/* --------------------------------------------------------------------------
+   Focus
+   -------------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--primary-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Utilidades extra
+   -------------------------------------------------------------------------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Texto clínico
+   -------------------------------------------------------------------------- */
+
+.resumen-clinico {
+  margin-top: var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  opacity: 0.9;
+  line-height: 1.6;
+  text-align: center;
+  max-width: 280px;
+}
+.form-input.readonly {
+  background: var(--surface-card);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  border-color: var(--border-light);
+}
+
+
+.chat-section {
+  margin-top: var(--spacing-xl);
+  border-top: 2px solid var(--bg-secondary);
+  padding-top: var(--spacing-xl);
+}
+
+.chat-trigger {
+  text-align: center;
+
+  .btn-chat-open {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: var(--primary-dark);
+    color: var(--text-light);
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition-fast);
+
+    &:hover { background: var(--primary-deep); }
+
+    .chat-icon { font-size: var(--font-size-lg); }
+  }
+
+  .chat-hint {
+    margin-top: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+  }
+}
+
+.chat-container {
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--primary-dark);
+  color: var(--text-light);
+
+  .chat-title { font-weight: 600; }
+
+  .chat-close {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: var(--font-size-lg);
+    opacity: 0.7;
+    &:hover { opacity: 1; }
+  }
+}
+
+.chat-messages {
+  min-height: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: var(--spacing-lg);
+  background: var(--surface-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.chat-welcome {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-xl);
+  p { margin-bottom: var(--spacing-sm); }
+}
+
+.chat-message {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+
+  .msg-role {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-muted);
+  }
+
+  .msg-content {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  &.user {
+    align-self: flex-end;
+    align-items: flex-end;
+
+    .msg-content {
+      background: var(--primary-dark);
+      color: var(--text-light);
+    }
+  }
+
+  &.assistant {
+    align-self: flex-start;
+
+    .msg-content {
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+    }
+  }
+}
+
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: var(--spacing-md);
+  background: var(--surface-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-md);
+  width: fit-content;
+
+  span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: pulse 1.2s ease-in-out infinite;
+
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.4s; }
+  }
+}
+
+.chat-error {
+  color: var(--error);
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-sm);
+  text-align: center;
+}
+
+.chat-input-area {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: var(--surface-light);
+  border-top: 1px solid var(--border-light);
+
+  .chat-input {
+    flex: 1;
+    padding: var(--spacing-md);
+    border: 2px solid var(--border-light);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-sm);
+    font-family: var(--font-family);
+
+    &:focus { outline: none; border-color: var(--primary-accent); }
+    &:disabled { opacity: 0.6; }
+  }
+
+  .chat-send {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--primary-dark);
+    color: var(--text-light);
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-lg);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+
+    &:hover:not(:disabled) { background: var(--primary-deep); }
+    &:disabled { opacity: 0.5; cursor: not-allowed; }
+  }
+}
